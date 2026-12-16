@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>AuditAgent OSS — Nosana Grants Pitch Deck</title>
+<style>
+  body{font-family:system-ui,sans-serif;background:#0b0f14;color:#e8eef4;margin:0}
+  .slide{min-height:92vh;padding:6vh 8vw;border-bottom:2px solid #1d2733;box-sizing:border-box}
+  h1{font-size:3.2rem;margin:.2em 0} h2{font-size:2.2rem;color:#5eead4}
+  li,p{font-size:1.25rem;line-height:1.55} code,pre{background:#131c26;border-radius:8px}
+  pre{padding:1rem;overflow:auto} table{border-collapse:collapse;font-size:1.1rem}
+  td,th{border:1px solid #2a3644;padding:.5rem .8rem;text-align:left}
+  .ask{font-size:1.6rem;color:#5eead4} .num{color:#64748b;font-size:1rem}
+  @media print{.slide{min-height:auto;page-break-after:always}}
+</style></head><body>
+
+<section class="slide"><p class="num">1 / 7</p>
+<h1>AuditAgent OSS</h1>
+<p>Security audits for open-source maintainers, powered by Nosana GPUs.</p>
+<p>Static analysis finds candidate issues. An open-weight LLM on decentralized
+compute filters the noise and writes the report a maintainer can act on.</p>
+<p>Solo builder, Indonesia · MIT open-source · Nosana Grants ask: <b>$8,000</b></p></section>
+
+<section class="slide"><p class="num">2 / 7</p><h2>Problem</h2><ul>
+<li>Small OSS projects can't afford five-figure security audits.</li>
+<li>Free scanners bury maintainers in false positives — triage is the expensive part.</li>
+<li>A capable open-weight model (14–32B) over a whole repo needs GPU time a solo maintainer doesn't have.</li>
+<li>Result: vulnerabilities ship in the long tail of OSS everyone depends on.</li></ul></section>
+
+<section class="slide"><p class="num">3 / 7</p><h2>Solution — demo working today</h2>
+<p>Pipeline: <b>ingest repo → static scan → LLM triage on Nosana → report</b></p>
+<pre>$ python3 auditagent.py scan examples/vulnerable-vault
+scanned 1 .sol file(s), 7 finding(s) after triage (3 high, 3 medium, 1 low)</pre>
+<p>Sample report flags a reentrancy pattern, <code>tx.origin</code> authorization and an
+unchecked call — each with location, explanation and reproduction steps.</p></section>
+
+<section class="slide"><p class="num">4 / 7</p><h2>Why Nosana — compute is the core</h2><ul>
+<li>Every audit = batch LLM inference jobs: triage, context summarization, report generation.</li>
+<li>The M2 agent loop (verify → dedupe → score → explain) multiplies GPU-minutes per audit.</li>
+<li>Grant credits fund a public 10-repo benchmark + 5 free pilot audits.</li>
+<li>Published cost-per-audit numbers let other DevTool builders replicate on Nosana.</li></ul></section>
+
+<section class="slide"><p class="num">5 / 7</p><h2>Roadmap — 10 weeks, 3 milestones</h2>
+<table><tr><th>Milestone</th><th>Weeks</th><th>Deliverable</th><th>Tranche</th></tr>
+<tr><td>M1 Core pipeline on Nosana</td><td>1–4</td><td>CLI + Slither/Semgrep + LLM jobs on Nosana; 3 OSS demo audits</td><td>$3,000</td></tr>
+<tr><td>M2 Triage agent + benchmark</td><td>5–8</td><td>Agent loop; public false-positive benchmark (10 repos); v0.2</td><td>$3,000</td></tr>
+<tr><td>M3 Maintainer-ready release</td><td>9–10</td><td>v1.0, docs, GitHub Action, deploy guide, 5 pilot audits</td><td>$2,000</td></tr></table>
+<p>Every milestone publicly verifiable: repo, reports, benchmark data, job logs.</p></section>
+
+<section class="slide"><p class="num">6 / 7</p><h2>Team — honest</h2><ul>
+<li>Solo builder based in Indonesia, building with AI-agent assistance.</li>
+<li>Active security researcher in 2026: reports with reproducible PoCs submitted to multiple bug bounty programs (smart contract + web).</li>
+<li>Scanner-noise triage is the daily workflow this tool automates — built by its own first user.</li>
+<li>No claimed users or revenue. Tool, benchmark and guides all public.</li></ul></section>
+
+<section class="slide"><p class="num">7 / 7</p><h2>The ask</h2>
+<p class="ask">$8,000 total</p><ul>
+<li>$5,000 USDC — development time, milestone-based</li>
+<li>$1,500 NOS</li>
+<li>$1,500 Nosana GPU credits — spent directly on audit inference + benchmark</li></ul>
+<p>Nosana gets a flagship developer-tooling workload with recurring GPU demand,
+public cost benchmarks, and 5 pilot OSS projects onboarded as visible users.</p></section>
+
+</body></html>
