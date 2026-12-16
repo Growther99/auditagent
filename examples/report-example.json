@@ -1,0 +1,93 @@
+{
+  "target": "examples/vulnerable-vault",
+  "notes": [
+    "Slither: not on PATH (skipped; built-in rules only).",
+    "Semgrep: not on PATH (skipped)."
+  ],
+  "findings": [
+    {
+      "id": "AA002",
+      "severity": "high",
+      "title": "External call before state update (reentrancy pattern)",
+      "file": "Vault.sol",
+      "line": 22,
+      "code": "(bool ok, ) = msg.sender.call{value: amount}(\"\");",
+      "explanation": "ETH is sent via low-level call. If balances/state are updated after this call, a malicious receiver can re-enter and withdraw repeatedly.",
+      "reproduction": "Deploy a receiver contract whose fallback re-calls the withdraw function; check whether it can drain more than its balance.",
+      "source": "builtin-rules",
+      "confidence": "likely"
+    },
+    {
+      "id": "AA001",
+      "severity": "high",
+      "title": "tx.origin used for authorization",
+      "file": "Vault.sol",
+      "line": 29,
+      "code": "require(tx.origin == owner, \"not owner\");",
+      "explanation": "tx.origin returns the original EOA, not the immediate caller. Any contract the owner interacts with can trick the owner into authorizing calls here (phishing via intermediary contract).",
+      "reproduction": "Deploy an intermediary contract that calls the guarded function; call it from the owner account and observe authorization succeeding.",
+      "source": "builtin-rules",
+      "confidence": "likely"
+    },
+    {
+      "id": "AA002",
+      "severity": "high",
+      "title": "External call before state update (reentrancy pattern)",
+      "file": "Vault.sol",
+      "line": 36,
+      "code": "to.call{value: amount}(\"\");",
+      "explanation": "ETH is sent via low-level call. If balances/state are updated after this call, a malicious receiver can re-enter and withdraw repeatedly.",
+      "reproduction": "Deploy a receiver contract whose fallback re-calls the withdraw function; check whether it can drain more than its balance.",
+      "source": "builtin-rules",
+      "confidence": "likely"
+    },
+    {
+      "id": "AA008",
+      "severity": "medium",
+      "title": "Public/external function moving funds without visible access control",
+      "file": "Vault.sol",
+      "line": 19,
+      "code": "function withdraw() external {",
+      "explanation": "A fund-moving function is externally callable and no onlyOwner-style modifier is visible on the declaration line. Confirm authorization inside the body.",
+      "reproduction": "Call the function from a fresh account on a fork and see if funds move.",
+      "source": "builtin-rules",
+      "confidence": "likely"
+    },
+    {
+      "id": "AA008",
+      "severity": "medium",
+      "title": "Public/external function moving funds without visible access control",
+      "file": "Vault.sol",
+      "line": 28,
+      "code": "function sweep() external {",
+      "explanation": "A fund-moving function is externally callable and no onlyOwner-style modifier is visible on the declaration line. Confirm authorization inside the body.",
+      "reproduction": "Call the function from a fresh account on a fork and see if funds move.",
+      "source": "builtin-rules",
+      "confidence": "likely"
+    },
+    {
+      "id": "AA003",
+      "severity": "medium",
+      "title": "Unchecked low-level call return value",
+      "file": "Vault.sol",
+      "line": 36,
+      "code": "to.call{value: amount}(\"\");",
+      "explanation": "The boolean success value of .call is discarded, so a failed transfer can be silently treated as successful.",
+      "reproduction": "Point the call at a contract that always reverts and check whether accounting still credits the transfer.",
+      "source": "builtin-rules",
+      "confidence": "likely"
+    },
+    {
+      "id": "AA006",
+      "severity": "low",
+      "title": "Floating pragma",
+      "file": "Vault.sol",
+      "line": 4,
+      "code": "pragma solidity ^0.8.20;",
+      "explanation": "A floating pragma lets the contract compile with untested compiler versions. Pin an exact version for production deployments.",
+      "reproduction": "Compile with the newest allowed version and diff behavior.",
+      "source": "builtin-rules",
+      "confidence": "likely"
+    }
+  ]
+}

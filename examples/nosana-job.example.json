@@ -1,0 +1,30 @@
+{
+  "version": "0.1",
+  "type": "container",
+  "meta": {
+    "trigger": "auditagent-triage",
+    "findings": 7
+  },
+  "ops": [
+    {
+      "type": "container/run",
+      "id": "llm-triage",
+      "args": {
+        "image": "docker.io/library/python:3.12-slim",
+        "gpu": true,
+        "cmd": [
+          "python3",
+          "-m",
+          "auditagent.triage_worker",
+          "--model",
+          "qwen2.5-14b-instruct",
+          "--input",
+          "/data/findings.json",
+          "--output",
+          "/data/report.json"
+        ]
+      }
+    }
+  ],
+  "_note": "Illustrative job spec for Milestone 1; image/model pinned during M1 deployment on Nosana."
+}
