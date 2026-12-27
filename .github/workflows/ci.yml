@@ -20,3 +20,5 @@ jobs:
         run: python3 -m py_compile auditagent.py
       - name: Run demo scan
         run: python3 auditagent.py scan examples/vulnerable-vault
+      - name: Run module tests
+        run: python3 tests/run_module_tests.py
