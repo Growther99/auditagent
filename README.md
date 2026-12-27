@@ -1,5 +1,33 @@
 # AuditAgent OSS
 
+[![CI](https://github.com/Growther99/auditagent/actions/workflows/ci.yml/badge.svg)](https://github.com/Growther99/auditagent/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
+**Who this is for:** maintainers of small open-source Solidity projects who
+cannot afford a five-figure audit and want a free, offline first pass that
+turns raw scanner noise into a short, severity-ordered report.
+
+**One-command demo** (zero dependencies, Python 3):
+
+```bash
+git clone https://github.com/Growther99/auditagent && cd auditagent
+python3 auditagent.py scan examples/vulnerable-vault --out report.md
+# scanned 1 .sol file(s), 7 finding(s) after triage (3 high, 3 medium, 1 low)
+```
+
+**Limitations, honestly:** demo / pre-Milestone-1. Rules are pattern-based,
+so expect false positives and false negatives; there is no LLM triage yet
+and no substitute for a professional audit. The
+[false-positive benchmark plan](docs/false-positive-benchmark-plan.md) is
+published before any results exist.
+
+**Responsible use:** scan code you own or are authorized to assess; verify
+every finding by hand before acting on it or disclosing it. Security policy:
+[SECURITY.md](SECURITY.md) · Governance: [GOVERNANCE.md](GOVERNANCE.md) ·
+Changes: [CHANGELOG.md](CHANGELOG.md)
+
+---
+
 Open-source security audit assistant that runs LLM triage on
 [Nosana](https://nosana.com) GPUs — static analysis finds candidate issues,
 an open-weight model on decentralized compute filters false positives and
