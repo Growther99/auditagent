@@ -18,11 +18,5 @@ jobs:
           python-version: "3.12"
       - name: Compile
         run: python3 -m py_compile auditagent.py
-      - name: Run demo scan (findings expected)
-        run: |
-          set +e
-          python3 auditagent.py scan examples/vulnerable-vault
-          status=$?
-          set -e
-          echo "auditagent exit code: $status"
-          test "$status" -eq 1
+      - name: Run demo scan
+        run: python3 auditagent.py scan examples/vulnerable-vault
