@@ -1,0 +1,1 @@
+{"chain":"solana","movements":[{"amount":"10","asset":"SOL","from":"user","to":"unknown-wallet","to_unknown":true}],"approvals":[{"amount":"unlimited","asset":"USDC","spender":"delegate-x"}],"authority_changes":[{"role":"upgrade authority","from":"multisig","to":"single-key"}]}

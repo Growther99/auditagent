@@ -25,6 +25,25 @@ every finding by hand before acting on it or disclosing it. Security policy:
 [SECURITY.md](SECURITY.md) · Governance: [GOVERNANCE.md](GOVERNANCE.md) ·
 Changes: [CHANGELOG.md](CHANGELOG.md)
 
+## Evidence workflow modules
+
+AuditAgent is **evidence, not another scanner**. Small teams already have
+scanners, simulators and test frameworks; what they lack is a reproducible
+record a maintainer can verify. Three offline, zero-dependency modules cover
+that gap:
+
+| Module | What it does | Difference |
+|---|---|---|
+| [`evidence-pack/`](evidence-pack/) | Scanner/test output -> reproducible bundle (summary, repro, invariant, patch checklist, retest) in Markdown+JSON | Consumes Slither/Aderyn/Semgrep/AuditAgent output; adds the verification structure |
+| [`tx-risk/`](tx-risk/) | Tx simulation JSON -> plain English/Indonesian risk summary (movements, approvals, authority, upgrade) | Offline, fixture-based, bilingual; no live tx, no signing |
+| [`invariant-scaffold/`](invariant-scaffold/) | Anchor/Solidity invariant templates: signer, PDA/ownership, CPI/calls, upgrade authority, oracle staleness | Ready checklist+scaffold for the checks small teams skip |
+
+```bash
+python3 evidence-pack/evidence_pack.py evidence-pack/fixtures/scanner.json --outdir /tmp/evidence --commit <sha> --command "<cmd>"
+python3 tx-risk/tx_risk.py tx-risk/fixtures/tx-sim.json --lang id
+python3 invariant-scaffold/invariant_scaffold.py --stack anchor --name Vault --outdir /tmp/inv
+```
+
 ---
 
 Open-source security audit assistant that runs LLM triage on

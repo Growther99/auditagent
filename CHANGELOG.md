@@ -4,6 +4,17 @@ All notable changes to AuditAgent OSS are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- Evidence workflow modules (offline, zero dependencies, fixtures only):
+  `evidence-pack/` (scanner/test output -> reproducible Markdown+JSON bundle
+  with repro, invariant, patch checklist and retest), `tx-risk/` (tx
+  simulation JSON -> plain English/Indonesian risk summary), and
+  `invariant-scaffold/` (Anchor/Solidity invariant templates for signer,
+  PDA/ownership, CPI, upgrade authority and oracle staleness). 8 module
+  tests. Positioning: evidence, not another scanner.
+
 ## [0.1.0] - 2026-12-27
 
 First tagged release. Honest scope: a demo / pre-Milestone-1 CLI, not a

@@ -1,0 +1,1 @@
+{"findings":[{"title":"Missing signer check on withdraw","severity":"high","location":"programs/vault/src/lib.rs","line":42,"tool":"example-scanner","description":"Withdraw does not verify authority signer.","invariant":"Only the vault authority signer can withdraw."}]}
