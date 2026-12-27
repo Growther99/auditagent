@@ -1,6 +1,5 @@
 # AuditAgent OSS
 
-[![CI](https://github.com/Growther99/auditagent/actions/workflows/ci.yml/badge.svg)](https://github.com/Growther99/auditagent/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 **Who this is for:** maintainers of small open-source Solidity projects who
